@@ -1,9 +1,12 @@
 <!doctype html>
 <!--
   RESEARCH PAGE
-  Everything you need to change is marked  REPLACE:  in a comment.
   The navbar and footer are identical to the landing page, so the menu stays constant.
   Save as research.html in the repo's top folder.
+
+  RESPONSIVE FIX: the two section photos used to have an inline "width: 500px", which is
+  wider than their column on smaller laptop screens, so they spilled over the text.
+  They now use the .research-img class (defined below), which scales to fit the column.
 -->
 <html lang="en">
   <head>
@@ -16,6 +19,38 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="static/css/main.css">
     <link rel="icon" type="image/x-icon" href="static/images/favicons/favicon.ico">
+
+    <style>
+      /* Photos next to text: fill their column, never exceed 500px, keep aspect ratio */
+      .research-img {
+        display: block;
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      /* Make sure long words/text never push past their column */
+      .band .row > [class*="col-"] {
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      /* Slightly tighter spacing and type on smaller laptops / tablets */
+      @media (max-width: 1199.98px) {
+        .band .row.g-5 {
+          --bs-gutter-x: 2rem;
+          --bs-gutter-y: 2rem;
+        }
+        .band h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+        .band p, .band li { font-size: clamp(0.95rem, 1.5vw, 1.05rem); }
+      }
+
+      /* Below the md breakpoint columns stack: put some space between photo and text */
+      @media (max-width: 767.98px) {
+        .research-img { max-width: 420px; }
+      }
+    </style>
   </head>
 
   <body>
@@ -49,7 +84,7 @@
   <main role="main">
 
     <!-- ============ HERO (photo with left-aligned, three-level text) ============ -->
-<header class="hero hero-page" style="height: clamp(280px, 26vw, 460px);">
+    <header class="hero hero-page" style="height: clamp(280px, 26vw, 460px);">
       <div class="hero-slide" style="background-image:url('static/images/research/title.jpg');" role="img" aria-label="Describe the hero photo"></div>
 
       <div class="hero-content">
@@ -64,12 +99,12 @@
       <div class="container">
         <div class="row g-5 align-items-center">
           <div class="col-md-5">
-            <img src="static/images/research/elderlywoman.jpg" class="section-img" alt="Describe the picture" style="width: 500px; height: auto;">
+            <img src="static/images/research/elderlywoman.jpg" class="section-img research-img" alt="Describe the picture">
           </div>
           <div class="col-md-7">
             <h2>Communicating in an increasingly noisier world</h2>
             <p>
-             Our ability to communicate is our tether to the social world. For most people, hearing difficulties begin as an inability to follow conversations in noisy settings. In an increasingly noisier world, the WHO estimates up to a billion people at risk for hearing damage in the coming decades. The goal of our lab is to understand the neural mechanisms underlying various forms of age-related and noise-induced hearing loss, and accelerate the translation of diagnostics and therapies from pre-clinical studies in animal models to early human trials. 
+             Our ability to communicate is our tether to the social world. For most people, hearing difficulties begin as an inability to follow conversations in noisy settings. In an increasingly noisier world, the WHO estimates up to a billion people at risk for hearing damage in the coming decades. The goal of our lab is to understand the neural mechanisms underlying various forms of age-related and noise-induced hearing loss, and accelerate the translation of diagnostics and therapies from pre-clinical studies in animal models to early human trials.
             </p>
           </div>
         </div>
@@ -81,18 +116,18 @@
       <div class="container">
         <div class="row g-5 align-items-center">
           <div class="col-md-5">
-            <img src="static/images/research/neuralbasis_edited.avif" class="section-img" alt="Describe the picture" style="width: 500px; height: auto;">
+            <img src="static/images/research/neuralbasis_edited.avif" class="section-img research-img" alt="Describe the picture">
           </div>
           <div class="col-md-7">
             <h2>The Neural Basis of Speech Intelligibility</h2>
             <p>Difficulties with speech intelligibility may arise at one or more regions of the auditory pathway:</p>
             <ul>
               <li>Sensory loss in the hair cells of the cochlea causing changes in hearing thresholds, traditionally considered "hearing loss".</li>
-              <li>A loss of synaspeses between the auditory nerve and the inner hair cell, called the cochlear synaptopathy or "hidden hearing loss".</li>
+              <li>A loss of synapses between the auditory nerve and the inner hair cell, called cochlear synaptopathy or "hidden hearing loss".</li>
               <li>Compensatory neural coding by the central auditory pathway</li>
               <li>Modulatory effects of attention, prediction and linguistic context by non-sensory regions</li>
             </ul>
-        </div>
+          </div>
         </div>
       </div>
     </section>
@@ -111,9 +146,8 @@
     <section class="band">
       <div class="container">
         <h2 class="mb-4">Support</h2>
-        <p>We have been supported by the NIH-NIDCD , DoD HRRP and the PNC-Trees Foundation</p>
+        <p>We have been supported by the NIH-NIDCD, DoD HRRP and the PNC-Trees Foundation</p>
         <div class="row g-4">
-          <!-- REPLACE: each picture path and description (for example funder or partner logos) -->
           <div class="col-md-4">
             <img src="static/images/research/NIDCD.avif" class="support-img" alt="National Institute on Deafness and Other Communication Disorders logo">
           </div>
